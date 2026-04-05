@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAN Live Scoreboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    :root {
+      --primary-blue: #00D4FF;
+      --primary-blue-dark: #0099CC;
+      --accent-purple: #8B5CF6;
+      --accent-pink: #EC4899;
+      --bg-dark: #0A0E27;
+      --bg-card: rgba(15, 23, 42, 0.7);
+      --bg-card-hover: rgba(15, 23, 42, 0.9);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border-color: rgba(148, 163, 184, 0.2);
+      --border-glow: rgba(0, 212, 255, 0.3);
+      --blue-team: #3B82F6;
+      --red-team: #EF4444;
+      --success: #10B981;
+      --warning: #F59E0B;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 212, 255, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(0, 212, 255, 0.12) 0px, transparent 50%);
+      color: var(--text-primary);
+      padding: 32px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(2px 2px at 20% 30%, rgba(0, 212, 255, 0.2), transparent),
+        radial-gradient(2px 2px at 60% 70%, rgba(139, 92, 246, 0.2), transparent),
+        radial-gradient(1px 1px at 50% 50%, rgba(236, 72, 153, 0.2), transparent);
+      background-size: 200% 200%;
+      animation: particleMove 20s ease infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes particleMove {
+      0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+      50% { background-position: 100% 100%, 0% 0%, 25% 75%; }
+    }
+    
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      animation: slideDown 0.6s ease;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+    }
+    
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 12px;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulseDot 2s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+    
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.2); }
+    }
+    
+    .score-header {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px var(--border-color),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      animation: slideUp 0.6s ease 0.2s both;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .score-card {
+      text-align: center;
+      padding: 24px;
+      background: rgba(30, 41, 59, 0.4);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+    
+    .score-card:hover {
+      background: rgba(30, 41, 59, 0.6);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    
+    .score-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+    
+    .score-value {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    
+    .score-blue {
+      color: var(--blue-team);
+      text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    
+    .score-red {
+      color: var(--red-team);
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    }
+    
+    .score-vs {
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .teams {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+      animation: slideUp 0.6s ease 0.4s both;
+    }
+    
+    .team-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px var(--border-color),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+      box-shadow: 
+        0 12px 48px rgba(0, 0, 0, 0.5),
+        0 0 0 1px var(--border-glow),
+        0 0 40px rgba(0, 212, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+    }
+    
+    .team-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .team-name {
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .team-name.blue {
+      color: var(--blue-team);
+    }
+    
+    .team-name.red {
+      color: var(--red-team);
+    }
+    
+    .team-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    
+    .team-icon.blue {
+      background: linear-gradient(135deg, var(--blue-team), var(--primary-blue));
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
+    
+    .team-icon.red {
+      background: linear-gradient(135deg, var(--red-team), #F87171);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+    }
+    
+    .team-meta {
+      display: flex;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .team-meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    
+    .team-meta-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    
+    .team-meta-value {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    
+    .players {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    
+    .players thead {
+      background: rgba(30, 41, 59, 0.6);
+    }
+    
+    .players th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    .players th:first-child {
+      border-top-left-radius: 12px;
+    }
+    
+    .players th:last-child {
+      border-top-right-radius: 12px;
+    }
+    
+    .players tbody tr {
+      transition: all 0.2s ease;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    
+    .players tbody tr:hover {
+      background: rgba(30, 41, 59, 0.4);
+    }
+    
+    .players tbody tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .players td {
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .lane-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.2);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+    }
+    
+    .stale {
+      color: var(--warning);
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    
+    .item-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    
+    .item-image {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      object-fit: contain;
+      background: rgba(15, 23, 42, 0.8);
+      transition: all 0.2s ease;
+    }
+    
+    .item-image:hover {
+      transform: scale(1.1);
+      border-color: var(--primary-blue);
+      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+    }
+    
+    .item-name {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    
+    .objectives {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(30, 41, 59, 0.4);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    
+    .objectives-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .lane-diff {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px var(--border-color),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: slideUp 0.6s ease 0.6s both;
+    }
+    
+    .lane-diff h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+    
+    .lane-diff-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    
+    .lane-diff-table thead {
+      background: rgba(30, 41, 59, 0.6);
+    }
+    
+    .lane-diff-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    .lane-diff-table th:first-child {
+      border-top-left-radius: 12px;
+    }
+    
+    .lane-diff-table th:last-child {
+      border-top-right-radius: 12px;
+    }
+    
+    .lane-diff-table tbody tr {
+      transition: all 0.2s ease;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    
+    .lane-diff-table tbody tr:hover {
+      background: rgba(30, 41, 59, 0.4);
+    }
+    
+    .lane-diff-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .lane-diff-table td {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .diff-positive {
+      color: var(--blue-team);
+    }
+    
+    .diff-negative {
+      color: var(--red-team);
+    }
+    
+    .diff-neutral {
+      color: var(--text-secondary);
+    }
+    
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 20px;
+      background: rgba(30, 41, 59, 0.3);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+    
+    @media (max-width: 1400px) {
+      .teams {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+      
+      h1 {
+        font-size: 36px;
+      }
+      
+      .score-header {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      
+      .score-value {
+        font-size: 32px;
+      }
+      
+      .team-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>LAN Live Scoreboard</h1>
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span id="updated">Loading data...</span>
+      </div>
+    </header>
+
+    <section class="score-header">
+      <div class="score-card">
+        <div class="score-label">Total Kills</div>
+        <div class="score-value">
+          <span class="score-blue" id="header-blue-kills">0</span>
+          <span class="score-vs">VS</span>
+          <span class="score-red" id="header-red-kills">0</span>
+        </div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Total Gold</div>
+        <div class="score-value">
+          <span class="score-blue" id="header-blue-gold">0</span>
+          <span class="score-vs">VS</span>
+          <span class="score-red" id="header-red-gold">0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teams">
+      <article class="team-card" id="team-blue">
+        <header class="team-header">
+          <div class="team-name blue">
+            <div class="team-icon blue">B</div>
+            <span>Blue Team</span>
+          </div>
+          <div class="team-meta">
+            <div class="team-meta-item">
+              <div class="team-meta-label">Kills</div>
+              <div class="team-meta-value" id="blue-kills">0</div>
+            </div>
+            <div class="team-meta-item">
+              <div class="team-meta-label">Gold</div>
+              <div class="team-meta-value" id="blue-gold">0</div>
+            </div>
+          </div>
+        </header>
+        <table class="players" id="blue-players">
+          <thead>
+            <tr>
+              <th>Lane</th>
+              <th>Player</th>
+              <th>KDA</th>
+              <th>Gold</th>
+              <th>Lvl</th>
+              <th>Items</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="objectives">
+          <div class="objectives-title">Objectives</div>
+          <div id="blue-objectives">No objective data.</div>
+        </div>
+      </article>
+
+      <article class="team-card" id="team-red">
+        <header class="team-header">
+          <div class="team-name red">
+            <div class="team-icon red">R</div>
+            <span>Red Team</span>
+          </div>
+          <div class="team-meta">
+            <div class="team-meta-item">
+              <div class="team-meta-label">Kills</div>
+              <div class="team-meta-value" id="red-kills">0</div>
+            </div>
+            <div class="team-meta-item">
+              <div class="team-meta-label">Gold</div>
+              <div class="team-meta-value" id="red-gold">0</div>
+            </div>
+          </div>
+        </header>
+        <table class="players" id="red-players">
+          <thead>
+            <tr>
+              <th>Lane</th>
+              <th>Player</th>
+              <th>KDA</th>
+              <th>Gold</th>
+              <th>Lvl</th>
+              <th>Items</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="objectives">
+          <div class="objectives-title">Objectives</div>
+          <div id="red-objectives">No objective data.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="lane-diff">
+      <h2>Lane Gold Difference</h2>
+      <table class="lane-diff-table" id="lane-diff-table">
+        <thead>
+          <tr>
+            <th>Lane</th>
+            <th>Gold Difference (Blue - Red)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <div>Data refreshes every second from <code id="api-endpoint">/api/snapshot</code></div>
+    </footer>
+  </div>
+
+  <script>
+    const LANE_LABELS = {
+      top: "Top",
+      jungle: "Jungle",
+      mid: "Mid",
+      adc: "ADC",
+      support: "Support"
+    };
+
+    let itemImageMap = {};
+    
+    // Extract room code from current URL path: /{roomCode}/scoreboard.html
+    function getRoomCode() {
+      const path = window.location.pathname;
+      const parts = path.split('/').filter(p => p);
+      return parts.length > 0 ? parts[0] : '';
+    }
+    
+    function getApiPath(endpoint) {
+      const roomCode = getRoomCode();
+      return roomCode ? `/${roomCode}${endpoint}` : endpoint;
+    }
+
+    async function loadItemImages() {
+      try {
+        const response = await fetch(getApiPath("/api/item-images"));
+        if (response.ok) {
+          const data = await response.json();
+          itemImageMap = data.items || {};
+        }
+      } catch (err) {
+        console.warn("Failed to load item images:", err);
+      }
+    }
+
+    function getItemImageUrl(itemName) {
+      return itemImageMap[itemName] || null;
+    }
+
+    function renderItems(items) {
+      if (!items || items.length === 0) {
+        return '<span style="color:var(--text-muted);">-</span>';
+      }
+      const itemHtmls = items.map(item => {
+        const itemName = item.name || "";
+        const imageUrl = getItemImageUrl(itemName);
+        if (imageUrl) {
+          return `<img src="${imageUrl}" alt="${itemName}" title="${itemName}" class="item-image" onerror="this.style.display='none'">`;
+        } else if (itemName) {
+          return `<span class="item-name">${itemName}</span>`;
+        }
+        return "";
+      }).filter(html => html);
+      
+      if (itemHtmls.length === 0) {
+        return '<span style="color:var(--text-muted);">-</span>';
+      }
+      return `<div class="item-container">${itemHtmls.join("")}</div>`;
+    }
+
+    function formatObjectives(sideData) {
+      if (!sideData) {
+        return "No objective data.";
+      }
+      const dragons = (sideData.dragon || [])
+        .map((d, idx) => `${idx + 1}. ${d.type || "Unknown"} (${Math.round(d.at || 0)}s)`)
+        .join(", ");
+      const baron = sideData.baron ?? 0;
+      const tower = sideData.tower ?? 0;
+      const atakhan = sideData.atakhan ?? 0;
+      const herald = sideData.herald ?? 0;
+      const grubbies = sideData.grubbies ?? 0;
+
+      const dragonStr = dragons ? `Dragons: ${dragons}` : "Dragons: none";
+      return `${dragonStr} • Baron: ${baron} • Towers: ${tower} • Herald: ${herald} • Grubbies: ${grubbies} • Atakhan: ${atakhan}`;
+    }
+
+    function renderPlayers(tbody, players) {
+      tbody.innerHTML = "";
+      players.forEach(player => {
+        const tr = document.createElement("tr");
+        const itemsHtml = renderItems(player.items || []);
+        tr.innerHTML = `
+          <td><span class="lane-tag">${LANE_LABELS[player.lane] || player.lane}</span></td>
+          <td>${player.name || "Unknown"}${player.stale ? ' <span class="stale">(stale)</span>' : ""}</td>
+          <td>${player.kda_string || "0/0/0"}</td>
+          <td>${formatGold(player.gold ?? 0)}</td>
+          <td>${player.level ?? 0}</td>
+          <td>${itemsHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderLaneDiff(tableBody, diff) {
+      tableBody.innerHTML = "";
+      Object.entries(diff || {}).forEach(([lane, value]) => {
+        const tr = document.createElement("tr");
+        let colorClass = "diff-neutral";
+        if (value > 0) colorClass = "diff-positive";
+        else if (value < 0) colorClass = "diff-negative";
+        
+        tr.innerHTML = `
+          <td><span class="lane-tag">${LANE_LABELS[lane] || lane}</span></td>
+          <td class="${colorClass}">${value > 0 ? "+" : ""}${formatGold(value)}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    async function fetchSnapshot() {
+      try {
+        const response = await fetch(getApiPath("/api/snapshot"));
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const data = await response.json();
+        updateView(data);
+      } catch (err) {
+        document.getElementById("updated").textContent = "Failed to fetch data: " + err.message;
+      }
+    }
+
+    function formatGold(gold) {
+      if (gold >= 1000) {
+        return (gold / 1000).toFixed(1) + "K";
+      }
+      return gold.toString();
+    }
+
+    function updateView(data) {
+      const now = new Date();
+      document.getElementById("updated").textContent = "Last update: " + now.toLocaleTimeString();
+
+      const blue = data.blue || {};
+      const red = data.red || {};
+
+      const blueKills = blue.kills ?? 0;
+      const redKills = red.kills ?? 0;
+      const blueGold = blue.gold ?? 0;
+      const redGold = red.gold ?? 0;
+
+      // Update header scores
+      document.getElementById("header-blue-kills").textContent = blueKills;
+      document.getElementById("header-red-kills").textContent = redKills;
+      document.getElementById("header-blue-gold").textContent = formatGold(blueGold);
+      document.getElementById("header-red-gold").textContent = formatGold(redGold);
+
+      // Update team cards
+      document.getElementById("blue-kills").textContent = blueKills;
+      document.getElementById("blue-gold").textContent = formatGold(blueGold);
+      document.getElementById("red-kills").textContent = redKills;
+      document.getElementById("red-gold").textContent = formatGold(redGold);
+
+      renderPlayers(document.querySelector("#blue-players tbody"), blue.players || []);
+      renderPlayers(document.querySelector("#red-players tbody"), red.players || []);
+      document.getElementById("blue-objectives").textContent = formatObjectives(blue.objectives);
+      document.getElementById("red-objectives").textContent = formatObjectives(red.objectives);
+
+      renderLaneDiff(document.querySelector("#lane-diff-table tbody"), data.lane_gold_diff || {});
+    }
+
+    // Initialize: load item images first, then start polling
+    loadItemImages().then(() => {
+      // Update footer with correct API endpoint
+      const apiEndpoint = document.getElementById("api-endpoint");
+      if (apiEndpoint) {
+        apiEndpoint.textContent = getApiPath("/api/snapshot");
+      }
+      fetchSnapshot();
+      setInterval(fetchSnapshot, 1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "OEIGEW9VzJaXfM1nJf5c84S6pEbnEGmnp6EDfAWZR1s=",
+  "Source": "DefendrAntiCheatBackend",
+  "BasePath": "_content/DefendrAntiCheatBackend",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

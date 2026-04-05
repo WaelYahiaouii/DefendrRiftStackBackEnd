@@ -1,0 +1,68 @@
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\appsettings.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\Templates\scoreboard.html
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.exe
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.deps.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.runtimeconfig.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.pdb
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\Microsoft.OpenApi.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.csproj.AssemblyReference.cache
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.AssemblyInfoInputs.cache
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.AssemblyInfo.cs
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.csproj.CoreCompileInputs.cache
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.DefendrAntiCheatBackend.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.build.DefendrAntiCheatBackend.props
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.DefendrAntiCheatBackend.props
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.DefendrAntiCheatBackend.props
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\scopedcss\bundle\DefendrAntiCheatBackend.styles.css
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrA.B9D267B6.Up2Date
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\refint\DefendrAntiCheatBackend.dll
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.pdb
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.genruntimeconfig.cache
+C:\Users\basse\Downloads\script\Defendr AntiCheat Backend\obj\Debug\net8.0\ref\DefendrAntiCheatBackend.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\appsettings.Development.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\Templates\scoreboard.html
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\appsettings.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.exe
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.deps.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.runtimeconfig.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\DefendrAntiCheatBackend.pdb
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\Microsoft.OpenApi.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.csproj.AssemblyReference.cache
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.GeneratedMSBuildEditorConfig.editorconfig
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.AssemblyInfoInputs.cache
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.AssemblyInfo.cs
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.csproj.CoreCompileInputs.cache
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.MvcApplicationPartsAssemblyInfo.cs
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.MvcApplicationPartsAssemblyInfo.cache
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets.build.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets.development.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.DefendrAntiCheatBackend.Microsoft.AspNetCore.StaticWebAssets.props
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.build.DefendrAntiCheatBackend.props
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.DefendrAntiCheatBackend.props
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.DefendrAntiCheatBackend.props
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\staticwebassets.pack.json
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\scopedcss\bundle\DefendrAntiCheatBackend.styles.css
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrA.B9D267B6.Up2Date
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\refint\DefendrAntiCheatBackend.dll
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.pdb
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\DefendrAntiCheatBackend.genruntimeconfig.cache
+E:\Defendr\Web\Overlay Champ select and in game\Defendr AntiCheat Backend\obj\Debug\net8.0\ref\DefendrAntiCheatBackend.dll
